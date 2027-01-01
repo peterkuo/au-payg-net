@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "au-payg-net",
+  "defaultLang": "en",
+  "accent": "#005a8c",
+  "accentSoft": "#e5f0f7",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "a72c7a2cac00bd55fa460d8d55b922c6da72c7f3e308b13398d2e8396431fca0",
+    "site.js": "e0e29859b3d2bc49a148d0ef99316bb5809f6300dd0d295b0cde3333648f3a68",
+    "download.js": "ff9c1443b091f9ee4de61e385e2daa4b8ef40e472651b2f92fad00a50934b647",
+    "style.css": "25701b5cdb3335fd4d8ed55dfc10d9670850638616414577be491b62e4d7ddbe"
+  }
+}

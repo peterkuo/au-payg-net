@@ -1,0 +1,1135 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "au-payg-net",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "100,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "0.00",
+          0
+        ],
+        [
+          "18200.00",
+          1820000
+        ],
+        [
+          "100000.00",
+          10000000
+        ],
+        [
+          "1000000.00",
+          100000000
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "AU-PAYG-NET-AMOUNT: Strict AUD cent parser (2 decimals, ungrouped, unsigned, A$0.00..A$1,000,000.00)"
+    },
+    "fields": {
+      "annualSalaryField": {
+        "field": "annualSalaryAud",
+        "outputId": "annualNetCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "100000.00",
+          7748000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "100,000.00",
+            null
+          ]
+        ],
+        "basis": "Annual salary or total package A$0.00..A$1,000,000.00"
+      },
+      "includesSuperField": {
+        "field": "includesSuper",
+        "outputId": "annualNetCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "no",
+          7748000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "true",
+            null
+          ]
+        ],
+        "basis": "Superannuation Guarantee inclusive toggle enum (no/yes)"
+      }
+    },
+    "boundaries": {
+      "taxFreeThresholdCliff": {
+        "field": "annualSalaryAud",
+        "outputId": "incomeTaxCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "18199.00",
+          0
+        ],
+        "at": [
+          "18200.00",
+          0
+        ],
+        "after": [
+          "18201.00",
+          15
+        ],
+        "basis": "2026–27 ATO tax-free threshold A$18,200: <=$18,200 yields A$0.00 tax, $18,201 yields A$0.15 (15% rate)"
+      },
+      "medicareExemptCliff": {
+        "field": "annualSalaryAud",
+        "outputId": "medicareLevyCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "27221.00",
+          0
+        ],
+        "at": [
+          "27222.00",
+          0
+        ],
+        "after": [
+          "27223.00",
+          10
+        ],
+        "basis": "Medicare Levy low-income exemption A$27,222: <=$27,222 yields A$0.00, $27,223 enters 10% shade-in (A$0.10)"
+      },
+      "bracket15to30Cliff": {
+        "field": "annualSalaryAud",
+        "outputId": "incomeTaxCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          "44999.00",
+          401985
+        ],
+        "at": [
+          "45000.00",
+          402000
+        ],
+        "after": [
+          "45001.00",
+          402030
+        ],
+        "basis": "2026–27 15% to 30% bracket boundary at A$45,000: $45,000 tax = A$4,020.00, $45,001 = A$4,020.30"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "au-payg-01-zero-base",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$0.00, includesSuper=no -> annualNet=0c"
+      ],
+      "input": {
+        "annualSalaryAud": "0.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 0,
+        "taxableGrossCents": 0,
+        "superCents": 0,
+        "totalPackageCents": 0,
+        "incomeTaxCents": 0,
+        "medicareLevyCents": 0,
+        "totalTaxAndLevyCents": 0,
+        "annualNetCents": 0,
+        "monthlyNetCents": 0,
+        "fortnightlyNetCents": 0,
+        "weeklyNetCents": 0,
+        "effectiveTaxRateBp": 0
+      }
+    },
+    {
+      "id": "au-payg-02-zero-package",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$0.00, includesSuper=yes -> annualNet=0c"
+      ],
+      "input": {
+        "annualSalaryAud": "0.00",
+        "includesSuper": "yes"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 0,
+        "taxableGrossCents": 0,
+        "superCents": 0,
+        "totalPackageCents": 0,
+        "incomeTaxCents": 0,
+        "medicareLevyCents": 0,
+        "totalTaxAndLevyCents": 0,
+        "annualNetCents": 0,
+        "effectiveTaxRateBp": 0
+      }
+    },
+    {
+      "id": "au-payg-03-below-tax-free-10k",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$10000.00, includesSuper=no -> annualNet=1000000c"
+      ],
+      "input": {
+        "annualSalaryAud": "10000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 0,
+        "taxableGrossCents": 1000000,
+        "superCents": 120000,
+        "totalPackageCents": 1120000,
+        "incomeTaxCents": 0,
+        "medicareLevyCents": 0,
+        "totalTaxAndLevyCents": 0,
+        "annualNetCents": 1000000,
+        "effectiveTaxRateBp": 0
+      }
+    },
+    {
+      "id": "au-payg-04-cliff-tax-free-exact-18200",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$18200.00, includesSuper=no -> annualNet=1820000c"
+      ],
+      "input": {
+        "annualSalaryAud": "18200.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 0,
+        "taxableGrossCents": 1820000,
+        "superCents": 218400,
+        "totalPackageCents": 2038400,
+        "incomeTaxCents": 0,
+        "medicareLevyCents": 0,
+        "totalTaxAndLevyCents": 0,
+        "annualNetCents": 1820000,
+        "effectiveTaxRateBp": 0
+      }
+    },
+    {
+      "id": "au-payg-05-cliff-tax-free-plus-1c",
+      "kind": "rounding",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$18200.01, includesSuper=no -> annualNet=1820001c"
+      ],
+      "input": {
+        "annualSalaryAud": "18200.01",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 1820001,
+        "superCents": 218400,
+        "incomeTaxCents": 0,
+        "medicareLevyCents": 0,
+        "annualNetCents": 1820001
+      }
+    },
+    {
+      "id": "au-payg-06-cliff-tax-free-plus-1-dollar",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$18201.00, includesSuper=no -> annualNet=1820085c"
+      ],
+      "input": {
+        "annualSalaryAud": "18201.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 1820100,
+        "superCents": 218412,
+        "incomeTaxCents": 15,
+        "medicareLevyCents": 0,
+        "annualNetCents": 1820085
+      }
+    },
+    {
+      "id": "au-payg-07-package-tax-free-20384",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$20384.00, includesSuper=yes -> annualNet=1820000c"
+      ],
+      "input": {
+        "annualSalaryAud": "20384.00",
+        "includesSuper": "yes"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 0,
+        "taxableGrossCents": 1820000,
+        "superCents": 218400,
+        "totalPackageCents": 2038400,
+        "incomeTaxCents": 0,
+        "medicareLevyCents": 0,
+        "annualNetCents": 1820000
+      }
+    },
+    {
+      "id": "au-payg-08-mid-15pct-medicare-exempt-25000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$25000.00, includesSuper=no -> annualNet=2398000c"
+      ],
+      "input": {
+        "annualSalaryAud": "25000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 2500000,
+        "superCents": 300000,
+        "incomeTaxCents": 102000,
+        "medicareLevyCents": 0,
+        "totalTaxAndLevyCents": 102000,
+        "annualNetCents": 2398000,
+        "effectiveTaxRateBp": 408
+      }
+    },
+    {
+      "id": "au-payg-09-cliff-medicare-exempt-exact-27222",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$27222.00, includesSuper=no -> annualNet=2586870c"
+      ],
+      "input": {
+        "annualSalaryAud": "27222.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "EXEMPT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 2722200,
+        "incomeTaxCents": 135330,
+        "medicareLevyCents": 0,
+        "totalTaxAndLevyCents": 135330,
+        "annualNetCents": 2586870
+      }
+    },
+    {
+      "id": "au-payg-10-cliff-medicare-shade-start-27223",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$27223.00, includesSuper=no -> annualNet=2586945c"
+      ],
+      "input": {
+        "annualSalaryAud": "27223.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "SHADE_IN",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 2722300,
+        "incomeTaxCents": 135345,
+        "medicareLevyCents": 10,
+        "totalTaxAndLevyCents": 135355,
+        "annualNetCents": 2586945
+      }
+    },
+    {
+      "id": "au-payg-11-medicare-shade-mid-30000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$30000.00, includesSuper=no -> annualNet=2795220c"
+      ],
+      "input": {
+        "annualSalaryAud": "30000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "SHADE_IN",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 3000000,
+        "superCents": 360000,
+        "incomeTaxCents": 177000,
+        "medicareLevyCents": 27780,
+        "totalTaxAndLevyCents": 204780,
+        "annualNetCents": 2795220
+      }
+    },
+    {
+      "id": "au-payg-12-cliff-medicare-shade-end-34027",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$34027.00, includesSuper=no -> annualNet=3097245c"
+      ],
+      "input": {
+        "annualSalaryAud": "34027.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "SHADE_IN",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 3402700,
+        "incomeTaxCents": 237405,
+        "medicareLevyCents": 68050,
+        "totalTaxAndLevyCents": 305455,
+        "annualNetCents": 3097245
+      }
+    },
+    {
+      "id": "au-payg-13-cliff-medicare-full-start-34028",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$34028.00, includesSuper=no -> annualNet=3097324c"
+      ],
+      "input": {
+        "annualSalaryAud": "34028.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 3402800,
+        "incomeTaxCents": 237420,
+        "medicareLevyCents": 68056,
+        "totalTaxAndLevyCents": 305476,
+        "annualNetCents": 3097324
+      }
+    },
+    {
+      "id": "au-payg-14-15pct-band-40000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$40000.00, includesSuper=no -> annualNet=3593000c"
+      ],
+      "input": {
+        "annualSalaryAud": "40000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 4000000,
+        "superCents": 480000,
+        "incomeTaxCents": 327000,
+        "medicareLevyCents": 80000,
+        "totalTaxAndLevyCents": 407000,
+        "annualNetCents": 3593000
+      }
+    },
+    {
+      "id": "au-payg-15-cliff-15pct-minus-1-44999",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$44999.00, includesSuper=no -> annualNet=4007917c"
+      ],
+      "input": {
+        "annualSalaryAud": "44999.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 4499900,
+        "incomeTaxCents": 401985,
+        "medicareLevyCents": 89998,
+        "annualNetCents": 4007917
+      }
+    },
+    {
+      "id": "au-payg-16-cliff-15pct-ceiling-45000",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$45000.00, includesSuper=no -> annualNet=4008000c"
+      ],
+      "input": {
+        "annualSalaryAud": "45000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 15,
+        "taxableGrossCents": 4500000,
+        "superCents": 540000,
+        "totalPackageCents": 5040000,
+        "incomeTaxCents": 402000,
+        "medicareLevyCents": 90000,
+        "totalTaxAndLevyCents": 492000,
+        "annualNetCents": 4008000,
+        "monthlyNetCents": 334000
+      }
+    },
+    {
+      "id": "au-payg-17-cliff-30pct-start-45001",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$45001.00, includesSuper=no -> annualNet=4008068c"
+      ],
+      "input": {
+        "annualSalaryAud": "45001.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 4500100,
+        "incomeTaxCents": 402030,
+        "medicareLevyCents": 90002,
+        "annualNetCents": 4008068
+      }
+    },
+    {
+      "id": "au-payg-18-package-56000-equals-50k-base",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$56000.00, includesSuper=yes -> annualNet=4348000c"
+      ],
+      "input": {
+        "annualSalaryAud": "56000.00",
+        "includesSuper": "yes"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 5000000,
+        "superCents": 600000,
+        "totalPackageCents": 5600000,
+        "incomeTaxCents": 552000,
+        "medicareLevyCents": 100000,
+        "totalTaxAndLevyCents": 652000,
+        "annualNetCents": 4348000,
+        "monthlyNetCents": 362333,
+        "fortnightlyNetCents": 167231,
+        "weeklyNetCents": 83615,
+        "effectiveTaxRateBp": 1304
+      }
+    },
+    {
+      "id": "au-payg-19-base-60000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$60000.00, includesSuper=no -> annualNet=5028000c"
+      ],
+      "input": {
+        "annualSalaryAud": "60000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 6000000,
+        "superCents": 720000,
+        "totalPackageCents": 6720000,
+        "incomeTaxCents": 852000,
+        "medicareLevyCents": 120000,
+        "totalTaxAndLevyCents": 972000,
+        "annualNetCents": 5028000,
+        "monthlyNetCents": 419000,
+        "effectiveTaxRateBp": 1620
+      }
+    },
+    {
+      "id": "au-payg-20-mid-career-75000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$75000.00, includesSuper=no -> annualNet=6048000c"
+      ],
+      "input": {
+        "annualSalaryAud": "75000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 7500000,
+        "superCents": 900000,
+        "totalPackageCents": 8400000,
+        "incomeTaxCents": 1302000,
+        "medicareLevyCents": 150000,
+        "totalTaxAndLevyCents": 1452000,
+        "annualNetCents": 6048000,
+        "monthlyNetCents": 504000,
+        "effectiveTaxRateBp": 1936
+      }
+    },
+    {
+      "id": "au-payg-21-base-100000-default",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$100000.00, includesSuper=no -> annualNet=7748000c"
+      ],
+      "input": {
+        "annualSalaryAud": "100000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 10000000,
+        "superCents": 1200000,
+        "totalPackageCents": 11200000,
+        "incomeTaxCents": 2052000,
+        "medicareLevyCents": 200000,
+        "totalTaxAndLevyCents": 2252000,
+        "annualNetCents": 7748000,
+        "monthlyNetCents": 645667,
+        "fortnightlyNetCents": 298000,
+        "weeklyNetCents": 149000,
+        "effectiveTaxRateBp": 2252
+      }
+    },
+    {
+      "id": "au-payg-22-package-100000-rounding",
+      "kind": "rounding",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$100000.00, includesSuper=yes -> annualNet=7019429c"
+      ],
+      "input": {
+        "annualSalaryAud": "100000.00",
+        "includesSuper": "yes"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 8928571,
+        "superCents": 1071429,
+        "totalPackageCents": 10000000,
+        "incomeTaxCents": 1730571,
+        "medicareLevyCents": 178571,
+        "totalTaxAndLevyCents": 1909142,
+        "annualNetCents": 7019429,
+        "monthlyNetCents": 584952,
+        "fortnightlyNetCents": 269978,
+        "weeklyNetCents": 134989,
+        "effectiveTaxRateBp": 2138
+      }
+    },
+    {
+      "id": "au-payg-23-package-112000-equals-100k-base",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$112000.00, includesSuper=yes -> annualNet=7748000c"
+      ],
+      "input": {
+        "annualSalaryAud": "112000.00",
+        "includesSuper": "yes"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 10000000,
+        "superCents": 1200000,
+        "totalPackageCents": 11200000,
+        "incomeTaxCents": 2052000,
+        "medicareLevyCents": 200000,
+        "totalTaxAndLevyCents": 2252000,
+        "annualNetCents": 7748000,
+        "effectiveTaxRateBp": 2252
+      }
+    },
+    {
+      "id": "au-payg-24-cliff-30pct-minus-1-134999",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$134999.00, includesSuper=no -> annualNet=10127932c"
+      ],
+      "input": {
+        "annualSalaryAud": "134999.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 13499900,
+        "incomeTaxCents": 3101970,
+        "medicareLevyCents": 269998,
+        "annualNetCents": 10127932
+      }
+    },
+    {
+      "id": "au-payg-25-cliff-30pct-ceiling-135000",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$135000.00, includesSuper=no -> annualNet=10128000c"
+      ],
+      "input": {
+        "annualSalaryAud": "135000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 30,
+        "taxableGrossCents": 13500000,
+        "superCents": 1620000,
+        "totalPackageCents": 15120000,
+        "incomeTaxCents": 3102000,
+        "medicareLevyCents": 270000,
+        "totalTaxAndLevyCents": 3372000,
+        "annualNetCents": 10128000,
+        "monthlyNetCents": 844000
+      }
+    },
+    {
+      "id": "au-payg-26-cliff-37pct-start-135001",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$135001.00, includesSuper=no -> annualNet=10128061c"
+      ],
+      "input": {
+        "annualSalaryAud": "135001.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 37,
+        "taxableGrossCents": 13500100,
+        "incomeTaxCents": 3102037,
+        "medicareLevyCents": 270002,
+        "annualNetCents": 10128061
+      }
+    },
+    {
+      "id": "au-payg-27-37pct-mid-160000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$160000.00, includesSuper=no -> annualNet=11653000c"
+      ],
+      "input": {
+        "annualSalaryAud": "160000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 37,
+        "taxableGrossCents": 16000000,
+        "superCents": 1920000,
+        "incomeTaxCents": 4027000,
+        "medicareLevyCents": 320000,
+        "totalTaxAndLevyCents": 4347000,
+        "annualNetCents": 11653000
+      }
+    },
+    {
+      "id": "au-payg-28-cliff-37pct-minus-1-189999",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$189999.00, includesSuper=no -> annualNet=13482939c"
+      ],
+      "input": {
+        "annualSalaryAud": "189999.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 37,
+        "taxableGrossCents": 18999900,
+        "incomeTaxCents": 5136963,
+        "medicareLevyCents": 379998,
+        "annualNetCents": 13482939
+      }
+    },
+    {
+      "id": "au-payg-29-cliff-37pct-ceiling-190000",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$190000.00, includesSuper=no -> annualNet=13483000c"
+      ],
+      "input": {
+        "annualSalaryAud": "190000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 37,
+        "taxableGrossCents": 19000000,
+        "superCents": 2280000,
+        "totalPackageCents": 21280000,
+        "incomeTaxCents": 5137000,
+        "medicareLevyCents": 380000,
+        "totalTaxAndLevyCents": 5517000,
+        "annualNetCents": 13483000
+      }
+    },
+    {
+      "id": "au-payg-30-cliff-45pct-start-190001",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$190001.00, includesSuper=no -> annualNet=13483053c"
+      ],
+      "input": {
+        "annualSalaryAud": "190001.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 45,
+        "taxableGrossCents": 19000100,
+        "incomeTaxCents": 5137045,
+        "medicareLevyCents": 380002,
+        "annualNetCents": 13483053
+      }
+    },
+    {
+      "id": "au-payg-31-top-45pct-250000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$250000.00, includesSuper=no -> annualNet=16663000c"
+      ],
+      "input": {
+        "annualSalaryAud": "250000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 45,
+        "taxableGrossCents": 25000000,
+        "superCents": 3000000,
+        "totalPackageCents": 28000000,
+        "incomeTaxCents": 7837000,
+        "medicareLevyCents": 500000,
+        "totalTaxAndLevyCents": 8337000,
+        "annualNetCents": 16663000
+      }
+    },
+    {
+      "id": "au-payg-32-package-280000-equals-250k-base",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$280000.00, includesSuper=yes -> annualNet=16663000c"
+      ],
+      "input": {
+        "annualSalaryAud": "280000.00",
+        "includesSuper": "yes"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 45,
+        "taxableGrossCents": 25000000,
+        "superCents": 3000000,
+        "totalPackageCents": 28000000,
+        "incomeTaxCents": 7837000,
+        "medicareLevyCents": 500000,
+        "totalTaxAndLevyCents": 8337000,
+        "annualNetCents": 16663000
+      }
+    },
+    {
+      "id": "au-payg-33-high-earner-500000",
+      "kind": "nominal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2027-06-30",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$500000.00, includesSuper=no -> annualNet=29913000c"
+      ],
+      "input": {
+        "annualSalaryAud": "500000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 45,
+        "taxableGrossCents": 50000000,
+        "superCents": 6000000,
+        "totalPackageCents": 56000000,
+        "incomeTaxCents": 19087000,
+        "medicareLevyCents": 1000000,
+        "totalTaxAndLevyCents": 20087000,
+        "annualNetCents": 29913000
+      }
+    },
+    {
+      "id": "au-payg-34-max-salary-1000000",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-ato-payg-2026-27",
+      "evaluationDate": "2027-06-30",
+      "sourceRefs": [
+        "S1:ATO-RESIDENT-TAX-2026-27",
+        "S2:ATO-MEDICARE-SUPER-2026-27"
+      ],
+      "derivation": [
+        "Hand-derived from ATO 2026-27 resident brackets (15%/30%/37%/45%), 2% Medicare Levy ($27,222-$34,027 shade-in) & 12% SG: salary=A$1000000.00, includesSuper=no -> annualNet=56413000c"
+      ],
+      "input": {
+        "annualSalaryAud": "1000000.00",
+        "includesSuper": "no"
+      },
+      "expected": {
+        "medicareStatus": "FULL_2PCT",
+        "marginalRatePct": 45,
+        "taxableGrossCents": 100000000,
+        "superCents": 12000000,
+        "totalPackageCents": 112000000,
+        "incomeTaxCents": 41587000,
+        "medicareLevyCents": 2000000,
+        "totalTaxAndLevyCents": 43587000,
+        "annualNetCents": 56413000
+      }
+    }
+  ]
+}

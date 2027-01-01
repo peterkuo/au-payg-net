@@ -1,0 +1,54 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "AU-PAYG-NET-AMOUNT: Strict AUD cent parser (2 decimals, ungrouped, unsigned, A$0.00..A$1,000,000.00)",
+      "regional": true
+    },
+    "annualSalaryField": {
+      "kind": "field",
+      "basis": "Annual salary or total package A$0.00..A$1,000,000.00",
+      "regional": true
+    },
+    "includesSuperField": {
+      "kind": "field",
+      "basis": "Superannuation Guarantee inclusive toggle enum (no/yes)",
+      "regional": true
+    },
+    "taxFreeThresholdCliff": {
+      "kind": "boundary",
+      "basis": "2026–27 ATO tax-free threshold A$18,200: <=$18,200 yields A$0.00 tax, $18,201 yields A$0.15 (15% rate)",
+      "regional": true
+    },
+    "medicareExemptCliff": {
+      "kind": "boundary",
+      "basis": "Medicare Levy low-income exemption A$27,222: <=$27,222 yields A$0.00, $27,223 enters 10% shade-in (A$0.10)",
+      "regional": true
+    },
+    "bracket15to30Cliff": {
+      "kind": "boundary",
+      "basis": "2026–27 15% to 30% bracket boundary at A$45,000: $45,000 tax = A$4,020.00, $45,001 = A$4,020.30",
+      "regional": true
+    }
+  }
+}

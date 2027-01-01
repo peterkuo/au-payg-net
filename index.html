@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-region="AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Australia PAYG Take-Home Pay & 12% Super Calculator (2026–27 FY): ATO 15%/30%/37%/45% resident tax brackets (eff. 1 July 2026), $18,200 tax-free threshold, 2% Medicare Levy with low-income shade-in, 12% Superannuation Guarantee inclusive/exclusive toggle, 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Australia PAYG Take-Home Pay & 12% Super Calculator (2026–27)">
+  <meta property="og:description" content="Exact 2026–27 Australia ATO PAYG net salary & 12% Superannuation Guarantee calculator: 15% lowest bracket, 2% Medicare Levy shade-in, base vs total package toggle.">
+  <title>Australia PAYG Take-Home Pay & 12% Super Calculator (2026–27)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M12 6v12"></path>
+            <path d="M15.5 9.2c0-1.3-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.2c0 1.4 1.3 2 3.5 2.4 2.2.4 3.5 1 3.5 2.5 0 1.5-1.5 2.4-3.5 2.4s-3.5-.9-3.5-2.3"></path>
+          </svg>
+          <strong data-text="appName">Australia PAYG Net Pay</strong>
+        </div>
+        <span class="sub" id="releaseBadge" dir="ltr">v001 · Beta · by TaiOne</span> <span class="sub" data-text="appSub">Australia 2026–27 FY · ATO 15%/30%/37%/45% Brackets · 2% Medicare Levy · 12% Super</span>
+      </div>
+      <div class="top-actions">
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="au-payg-net-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline file</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
+      </div>
+    </header>
+
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">ATO 2026–27 FY (1 Jul 2026–30 Jun 2027) · Lowest Bracket Cut to 15% · $18,200 Tax-Free · 2% Medicare Levy · 12% SG</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="PAYG Net Pay Summary">
+      <div class="ms-item"><span data-text="msNetYear">Net / yr</span><strong id="msNetYearVal">A$77,480</strong></div>
+      <div class="ms-item"><span data-text="msNetMonth">Net / mo</span><strong id="msNetMonthVal">A$6,456.67</strong></div>
+      <div class="ms-item"><span data-text="msSuper">Super 12%</span><strong id="msSuperVal">A$12,000</strong></div>
+    </section>
+
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Annual Salary &amp; Superannuation (2026–27)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="base60k" data-text="presetBase60k">A$60k Base</button>
+          <button type="button" class="chip" data-preset="base100k" data-text="presetBase100k">A$100k Base</button>
+          <button type="button" class="chip" data-preset="pkg112k" data-text="presetPkg112k">A$112k Package</button>
+          <button type="button" class="chip" data-preset="base190k" data-text="presetBase190k">A$190k Base</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="annualSalaryAud" data-text="lblSalary">Annual Salary or Package (A$)</label>
+            <input id="annualSalaryAud" name="annualSalaryAud" type="text" inputmode="decimal" autocomplete="off" value="100000.00">
+            <small class="hint" data-text="hintSalary">Enter annual AUD amount (A$0.00–A$1,000,000.00, ungrouped). Toggle below whether this figure is base salary or total package inclusive of 12% Super.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="includesSuper" data-text="lblIncludesSuper">Superannuation Guarantee (12% SG) Basis</label>
+            <select id="includesSuper" name="includesSuper">
+              <option value="no" selected data-text="optNoSuper">Base + 12% Super on top</option>
+              <option value="yes" data-text="optYesSuper">Package (incl. 12% Super)</option>
+            </select>
+            <small class="hint" data-text="hintIncludesSuper">Base + Super adds 12% SG on top of your salary. Package mode strips 12% SG (salary ÷ 1.12) to find your taxable base salary.</small>
+          </div>
+        </div>
+
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save inputs in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">PAYG Take-Home Pay &amp; Super Estimate (2026–27)</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy summary</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share link</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiNetYear">Annual Take-Home Pay</span>
+            <strong id="kpiNetYearVal" class="kpi-value">A$77,480.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiNetMonth">Monthly Take-Home</span>
+            <strong id="kpiNetMonthVal" class="kpi-value">A$6,456.67</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiSuper">12% Superannuation (SG)</span>
+            <strong id="kpiSuperVal" class="kpi-value">A$12,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiEffRate">Effective Tax + Levy Rate</span>
+            <strong id="kpiEffRateVal" class="kpi-value">22.52%</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">ATO 2026–27 Statutory Calculation Breakdown</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowGross">Taxable Base Salary (Annual)</dt><dd id="rowGrossVal">—</dd></div>
+            <div><dt data-text="rowSuper">12% Superannuation Guarantee (SG)</dt><dd id="rowSuperVal">—</dd></div>
+            <div><dt data-text="rowPackage">Total Remuneration Package</dt><dd id="rowPackageVal">—</dd></div>
+            <div><dt data-text="rowIncomeTax">Resident Income Tax (2026–27)</dt><dd id="rowIncomeTaxVal">—</dd></div>
+            <div><dt data-text="rowMedicare">Medicare Levy (2% / Shade-In)</dt><dd id="rowMedicareVal">—</dd></div>
+            <div><dt data-text="rowMedicareBand">Medicare Levy Band</dt><dd id="rowMedicareBandVal">—</dd></div>
+            <div><dt data-text="rowTotalTax">Total Income Tax + Medicare Levy</dt><dd id="rowTotalTaxVal">—</dd></div>
+            <div><dt data-text="rowMarginal">Marginal Income Tax Bracket</dt><dd id="rowMarginalVal">—</dd></div>
+            <div><dt data-text="rowNetAnnual">Annual Take-Home Pay</dt><dd id="rowNetAnnualVal">—</dd></div>
+            <div><dt data-text="rowNetMonthly">Monthly Take-Home (÷ 12)</dt><dd id="rowNetMonthlyVal">—</dd></div>
+            <div><dt data-text="rowNetFortnightly">Fortnightly Take-Home (÷ 26)</dt><dd id="rowNetFortnightlyVal">—</dd></div>
+            <div><dt data-text="rowNetWeekly">Weekly Take-Home (÷ 52)</dt><dd id="rowNetWeeklyVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Clipboard unavailable — select and copy the text below:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Close</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Official Legal Sources &amp; Scope (2026–27)</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents" target="_blank" rel="noopener noreferrer">Australian Taxation Office (ATO) — Tax rates – Australian resident (2026–27 FY: 0% / 15% / 30% / 37% / 45%)</a></li>
+        <li><a href="https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy" target="_blank" rel="noopener noreferrer">Australian Taxation Office (ATO) — Medicare Levy (2% &amp; Low-Income Threshold Shade-In) &amp; 12% Superannuation Guarantee</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>au-ato-payg-2026-27</code> · <span id="activeVersion">v001</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
+    <!-- web:install -->
+    <div class="update-row">
+      <span data-text="browserUpdates">Updates automatically when online</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check update</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
+    <!-- /web:install -->
+  </dialog>
+</body>
+</html>
